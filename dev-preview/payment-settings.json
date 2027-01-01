@@ -1,7 +1,7 @@
 {
   "paypal": {
     "enabled": true,
-    "mode": "Sandbox",
+    "mode": "Live",
     "clientId": "HHZA3K372NGYS",
     "email": "zalavadiyaanand@gmail.com"
   },

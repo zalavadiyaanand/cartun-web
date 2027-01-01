@@ -130,6 +130,9 @@ function getSeedPayments() {
 }
 
 function getRequestPayments(req) {
+  if (!process.env.VERCEL && fs.existsSync(PAYMENTS_FILE)) {
+    return getSeedPayments();
+  }
   const cookies = parseCookies(req);
   if (cookies.ink_payments) {
     try { return JSON.parse(cookies.ink_payments); } catch {}
@@ -1165,13 +1168,13 @@ export async function handler(req, res) {
       paymentSettings = {
         paypal: {
           enabled: Boolean(payload.paypalEnabled),
-          mode: payload.paypalMode || 'Sandbox',
+          mode: String(payload.paypalMode || '').toLowerCase().includes('live') ? 'Live' : 'Sandbox',
           clientId: String(payload.paypalClientId || '').trim(),
           email: String(payload.paypalEmail || '').trim()
         },
         razorpay: {
           enabled: Boolean(payload.razorpayEnabled),
-          mode: payload.razorpayMode || 'Test',
+          mode: String(payload.razorpayMode || '').toLowerCase().includes('live') ? 'Live' : 'Test',
           keyId: String(payload.razorpayKeyId || '').trim(),
           keySecret: String(payload.razorpayKeySecret || '').trim()
         },
