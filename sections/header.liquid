@@ -1,0 +1,200 @@
+<header class="site-header-wrapper" role="banner">
+  <div class="container site-header__inner">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <button
+        type="button"
+        class="icon-btn mobile-menu-toggle"
+        data-mobile-menu-open
+        aria-label="{{ 'general.menu' | t }}"
+      >
+        {% render 'icon', name: 'menu' %}
+      </button>
+
+      <a href="{{ routes.root_url }}" class="site-header__brand">
+        {%- if section.settings.logo != blank -%}
+          <img
+            src="{{ section.settings.logo | image_url: width: 320 }}"
+            alt="{{ shop.name }}"
+            style="height: 30px; width: auto;"
+          >
+        {%- else -%}
+          <span class="site-header__brand-mark">TP</span>
+          <span>{{ section.settings.logo_text | default: settings.brand_name | default: shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="site-nav__item">
+        <a href="{{ routes.root_url }}" class="site-nav__link{% if request.page_type == 'index' %} is-active{% endif %}">
+          {{ 'header.home' | t }}
+        </a>
+      </div>
+
+      <div class="site-nav__item site-nav__item--mega">
+        <a href="/collections/all" class="site-nav__link" aria-haspopup="true" aria-expanded="false">
+          {{ 'header.shop_by_character' | t }}
+          {% render 'icon', name: 'chevron-down' %}
+        </a>
+
+        <div class="mega-menu" role="region" aria-label="Shop by Character">
+          <div class="container">
+            <div class="mega-menu__grid">
+              <div class="mega-menu__card">
+                {%- if section.settings.snoopy_image != blank -%}
+                  <img class="mega-menu__thumb" src="{{ section.settings.snoopy_image | image_url: width: 300 }}" alt="Snoopy Collection">
+                {%- else -%}
+                  <div class="mega-menu__thumb" style="background:var(--color-snoopy-bg); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-weight:700; font-size:0.75rem; border:1px solid #111;">PEANUTS</div>
+                {%- endif -%}
+                <div>
+                  <div class="mega-menu__title"><a href="/collections/snoopy">Snoopy / Peanuts</a></div>
+                  <ul class="mega-menu__links">
+                    <li><a class="mega-menu__sublink" href="/collections/snoopy">All Snoopy Merch</a></li>
+                    <li><a class="mega-menu__sublink" href="/collections/snoopy?category=desk-mats">Snoopy Desk Mats</a></li>
+                    <li><a class="mega-menu__sublink" href="/collections/snoopy?category=phone-cases">Snoopy Phone Cases</a></li>
+                    <li><a class="mega-menu__sublink" href="/collections/snoopy?category=blankets">Snoopy Blankets</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mega-menu__card">
+                {%- if section.settings.pokemon_image != blank -%}
+                  <img class="mega-menu__thumb" src="{{ section.settings.pokemon_image | image_url: width: 300 }}" alt="Pokémon Collection">
+                {%- else -%}
+                  <div class="mega-menu__thumb" style="background:#FFCB05; display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-weight:700; font-size:0.75rem; border:1px solid #111;">POKÉMON</div>
+                {%- endif -%}
+                <div>
+                  <div class="mega-menu__title"><a href="/collections/pokemon">Pokémon</a></div>
+                  <ul class="mega-menu__links">
+                    <li><a class="mega-menu__sublink" href="/collections/pokemon">All Pokémon Merch</a></li>
+                    <li><a class="mega-menu__sublink" href="/collections/pokemon?category=desk-mats">Pokémon Desk Mats</a></li>
+                    <li><a class="mega-menu__sublink" href="/collections/pokemon?category=phone-cases">Pokémon Phone Cases</a></li>
+                    <li><a class="mega-menu__sublink" href="/collections/pokemon?category=blankets">Pokémon Blankets</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mega-menu__card">
+                {%- if section.settings.mickey_image != blank -%}
+                  <img class="mega-menu__thumb" src="{{ section.settings.mickey_image | image_url: width: 300 }}" alt="Mickey Mouse Collection">
+                {%- else -%}
+                  <div class="mega-menu__thumb" style="background:var(--color-mickey-bg); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-weight:700; font-size:0.75rem; border:1px solid #111;">MICKEY</div>
+                {%- endif -%}
+                <div>
+                  <div class="mega-menu__title"><a href="/collections/mickey-mouse">Mickey Mouse</a></div>
+                  <ul class="mega-menu__links">
+                    <li><a class="mega-menu__sublink" href="/collections/mickey-mouse">All Mickey Merch</a></li>
+                    <li><a class="mega-menu__sublink" href="/collections/mickey-mouse?category=desk-mats">Mickey Desk Mats</a></li>
+                    <li><a class="mega-menu__sublink" href="/collections/mickey-mouse?category=phone-cases">Mickey Phone Cases</a></li>
+                    <li><a class="mega-menu__sublink" href="/collections/mickey-mouse?category=blankets">Mickey Blankets</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-nav__item">
+        <a href="/collections/desk-mats" class="site-nav__link">{{ 'header.desk_mats' | t }}</a>
+      </div>
+      <div class="site-nav__item">
+        <a href="/collections/phone-cases" class="site-nav__link">{{ 'header.phone_cases' | t }}</a>
+      </div>
+      <div class="site-nav__item">
+        <a href="/collections/blankets" class="site-nav__link">{{ 'header.blankets' | t }}</a>
+      </div>
+      <div class="site-nav__item">
+        <a href="/collections/new-arrivals" class="site-nav__link">{{ 'header.new_arrivals' | t }}</a>
+      </div>
+      <div class="site-nav__item">
+        <a href="/collections/best-sellers" class="site-nav__link">{{ 'header.best_sellers' | t }}</a>
+      </div>
+      <div class="site-nav__item">
+        <a href="/pages/support" class="site-nav__link">Support</a>
+      </div>
+    </nav>
+
+    <div class="site-header__utils">
+      <button type="button" class="icon-btn" data-drawer-open="SearchDrawer" aria-label="{{ 'general.search' | t }}">
+        {% render 'icon', name: 'search' %}
+      </button>
+
+      <a href="{{ routes.account_url | default: '/account' }}" class="icon-btn" aria-label="{{ 'header.account' | t }}">
+        {% render 'icon', name: 'account' %}
+      </a>
+
+      {%- if settings.enable_wishlist -%}
+        <button type="button" class="icon-btn" data-drawer-open="WishlistDrawer" aria-label="{{ 'header.wishlist' | t }}">
+          {% render 'icon', name: 'heart' %}
+          <span class="icon-btn__badge" data-wishlist-count data-count="0">0</span>
+        </button>
+      {%- endif -%}
+
+      <button type="button" class="icon-btn" data-drawer-open="CartDrawer" aria-label="{{ 'header.cart' | t }}">
+        {% render 'icon', name: 'cart' %}
+        <span class="icon-btn__badge" data-cart-count data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="MobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
+  <div class="mobile-nav-drawer__backdrop" data-mobile-menu-close></div>
+  <div class="mobile-nav-drawer__panel">
+    <div class="mobile-nav-drawer__header">
+      <span class="font-heading" style="font-weight:700; letter-spacing:0.06em;">{{ section.settings.logo_text | default: 'TOONPOP' }}</span>
+      <button type="button" class="icon-btn" data-mobile-menu-close aria-label="{{ 'general.close' | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+    <ul class="mobile-nav-drawer__list">
+      <li><a class="mobile-nav-drawer__link" href="{{ routes.root_url }}">{{ 'header.home' | t }}</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/collections/snoopy">Snoopy / Peanuts</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/collections/pokemon">Pokémon</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/collections/mickey-mouse">Mickey Mouse</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/collections/desk-mats">{{ 'header.desk_mats' | t }}</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/collections/phone-cases">{{ 'header.phone_cases' | t }}</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/collections/blankets">{{ 'header.blankets' | t }}</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/collections/new-arrivals">{{ 'header.new_arrivals' | t }}</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/collections/best-sellers">{{ 'header.best_sellers' | t }}</a></li>
+      <li><a class="mobile-nav-drawer__link" href="{{ routes.account_url | default: '/account' }}">{{ 'header.account' | t }}</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/pages/order-tracking">{{ 'customer.track_order' | t }}</a></li>
+      <li><a class="mobile-nav-drawer__link" href="/pages/support">Customer Support</a></li>
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text fallback",
+      "default": "TOONPOP"
+    },
+    {
+      "type": "image_picker",
+      "id": "snoopy_image",
+      "label": "Mega Menu — Snoopy thumbnail"
+    },
+    {
+      "type": "image_picker",
+      "id": "pokemon_image",
+      "label": "Mega Menu — Pokémon thumbnail"
+    },
+    {
+      "type": "image_picker",
+      "id": "mickey_image",
+      "label": "Mega Menu — Mickey Mouse thumbnail"
+    }
+  ]
+}
+{% endschema %}

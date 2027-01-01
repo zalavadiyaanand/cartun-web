@@ -1,0 +1,36 @@
+<section class="section-spacing">
+  <div class="container" style="max-width:780px;">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Buyer Profile</span>
+        <h1 class="section-title">{{ 'customer.addresses' | t }}</h1>
+      </div>
+      <a href="{{ routes.account_url | default: '/account' }}" class="section-link">Back to Account</a>
+    </div>
+
+    <div class="two-col-responsive">
+      <div style="border:1px solid #111111; padding:24px; background:var(--color-surface);">
+        <h2 class="font-heading" style="font-size:1.05rem; margin-bottom:12px;">Default Shipping Address</h2>
+        <div style="font-size:0.9rem; color:var(--color-text-muted); line-height:1.6;">
+          {%- if customer.default_address -%}
+            {{ customer.default_address | format_address }}
+          {%- else -%}
+            No saved address yet. Add one using the form.
+          {%- endif -%}
+        </div>
+      </div>
+
+      <form method="post" action="/account/addresses" style="border:1px solid #111111; padding:24px; display:grid; gap:12px;">
+        <h2 class="font-heading" style="font-size:1.05rem; margin-bottom:4px;">Save / Update Address</h2>
+        <input type="text" name="address[address1]" placeholder="Street Address" required style="height:42px; padding:0 12px; border:1px solid #111111;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <input type="text" name="address[city]" placeholder="City" required style="height:42px; padding:0 12px; border:1px solid #111111;">
+          <input type="text" name="address[zip]" placeholder="Postal Code" required style="height:42px; padding:0 12px; border:1px solid #111111;">
+        </div>
+        <input type="text" name="address[country]" placeholder="Country" value="India" required style="height:42px; padding:0 12px; border:1px solid #111111;">
+        <input type="tel" name="address[phone]" placeholder="Phone Number" style="height:42px; padding:0 12px; border:1px solid #111111;">
+        <button type="submit" class="btn btn-primary btn-full">Save Address</button>
+      </form>
+    </div>
+  </div>
+</section>

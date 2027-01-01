@@ -1,0 +1,28 @@
+{
+  "current": {
+    "brand_name": "TOONPOP",
+    "brand_tagline": "Collector Edition Character Editions",
+    "color_background": "#FFFFFF",
+    "color_surface": "#F7F7F7",
+    "color_text": "#111111",
+    "color_text_muted": "#595959",
+    "color_border": "#E5E5E5",
+    "color_accent": "#111111",
+    "color_snoopy_bg": "#F7F3E9",
+    "color_snoopy_accent": "#D62828",
+    "color_pokemon_bg": "#FFF9E2",
+    "color_pokemon_accent": "#2A75BB",
+    "color_mickey_bg": "#FAF6EE",
+    "color_mickey_accent": "#D91E2A",
+    "font_heading_family": "'Space Grotesk', sans-serif",
+    "font_body_family": "'Inter', sans-serif",
+    "type_base_size": 15,
+    "enable_wishlist": true,
+    "enable_quick_view": true,
+    "enable_quick_add": true,
+    "enable_predictive_search": true,
+    "enable_currency_selector": true,
+    "free_shipping_threshold": 75,
+    "order_tracking_url": "/pages/order-tracking"
+  }
+}

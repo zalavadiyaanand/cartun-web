@@ -1,0 +1,41 @@
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "msg-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Collector Edition Character Editions — Printed to Order Worldwide",
+            "link": "/collections/all"
+          }
+        },
+        "msg-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free Express Shipping on Orders Over $75",
+            "link": "/collections/best-sellers"
+          }
+        },
+        "msg-3": {
+          "type": "announcement",
+          "settings": {
+            "text": "New Drop: Snoopy Vintage Comic, Pokémon Retro & Mickey Classic",
+            "link": "/collections/new-arrivals"
+          }
+        }
+      },
+      "block_order": ["msg-1", "msg-2", "msg-3"],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_text": "TOONPOP"
+      }
+    }
+  },
+  "order": ["announcement-bar", "header"]
+}

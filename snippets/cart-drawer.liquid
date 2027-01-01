@@ -1,0 +1,29 @@
+<div id="CartDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" aria-hidden="true">
+  <div class="drawer__backdrop" data-drawer-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__header">
+      <h2 class="font-heading" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.06em;">
+        {{ 'cart.title' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)
+      </h2>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+
+    <div id="CartDrawerBody" class="drawer__body">
+      <p style="color:var(--color-text-muted);">{{ 'general.loading' | t }}</p>
+    </div>
+
+    <div class="drawer__footer">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="font-heading" style="font-weight:600; text-transform:uppercase;">{{ 'cart.subtotal' | t }}</span>
+        <span id="CartDrawerSubtotal" class="font-heading" style="font-size:1.1rem; font-weight:700;">{{ cart.total_price | money }}</span>
+      </div>
+      <p style="font-size:0.75rem; color:var(--color-text-muted); margin:0 0 14px;">{{ 'cart.shipping_note' | t }}</p>
+      <div style="display:grid; gap:8px;">
+        <a href="/checkout" class="btn btn-primary btn-full">{{ 'cart.checkout' | t }}</a>
+        <a href="{{ routes.cart_url }}" class="btn btn-secondary btn-full btn-sm">{{ 'cart.view_cart' | t }}</a>
+      </div>
+    </div>
+  </div>
+</div>

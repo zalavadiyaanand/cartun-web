@@ -1,0 +1,54 @@
+<section class="section-spacing">
+  <div class="container" style="max-width:680px;">
+    <span class="section-eyebrow">Client Care</span>
+    <h1 class="section-title" style="margin-bottom:14px;">Track Your Order</h1>
+    <p style="color:var(--color-text-muted); margin-bottom:28px;">
+      Printed-to-order editions ship within 2–4 business days. Enter your order number and email address to view live production and carrier tracking, or sign in to your account for full order history.
+    </p>
+
+    <form id="OrderTrackingForm" style="border:1px solid #111111; padding:28px; background:var(--color-surface); display:grid; gap:16px;">
+      <div>
+        <label for="TrackOrderNumber" style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Order Number</label>
+        <input id="TrackOrderNumber" type="text" placeholder="#IP-1042" required style="width:100%; height:44px; padding:0 14px; border:1px solid #111111; background:#FFFFFF;">
+      </div>
+      <div>
+        <label for="TrackOrderEmail" style="display:block; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Email Address</label>
+        <input id="TrackOrderEmail" type="email" placeholder="collector@example.com" required style="width:100%; height:44px; padding:0 14px; border:1px solid #111111; background:#FFFFFF;">
+      </div>
+      <button type="submit" class="btn btn-primary">Look Up Order Status</button>
+      <div id="OrderTrackingResult" style="display:none; padding-top:12px; border-top:1px solid var(--color-border); font-size:0.875rem;"></div>
+    </form>
+
+    <div style="margin-top:24px; font-size:0.875rem; color:var(--color-text-muted);">
+      Have an account? <a href="{{ routes.account_url | default: '/account' }}" style="color:#111111; text-decoration:underline;">Sign in to view all orders</a>.
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('OrderTrackingForm');
+    const result = document.getElementById('OrderTrackingResult');
+    if (!form || !result) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const orderNum = document.getElementById('TrackOrderNumber').value.trim();
+      result.style.display = 'block';
+      try {
+        const res = await fetch('/api/orders/lookup?order=' + encodeURIComponent(orderNum));
+        if (res.ok) {
+          const ord = await res.json();
+          result.innerHTML = '<strong>' + ord.name + '</strong> — Status: <strong>' + ord.fulfillment_status_label + '</strong><br>Shipping to: ' + ord.address + ' (' + ord.shippingMethod + ')';
+          return;
+        }
+      } catch {}
+      result.innerHTML = 'Order <strong>' + orderNum.replace(/[<>&]/g, '') + '</strong>: Sign in to your <a href="/account" style="text-decoration:underline;">Customer Account</a> or check your Shopify order confirmation email for your live carrier tracking link.';
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Order Tracking"
+}
+{% endschema %}

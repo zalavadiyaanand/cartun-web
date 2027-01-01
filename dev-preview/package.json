@@ -1,0 +1,9 @@
+{
+  "name": "ink-panel-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "liquidjs": "^10.19.0"
+  }
+}

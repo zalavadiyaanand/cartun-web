@@ -1,0 +1,79 @@
+<section class="section-spacing" style="padding-top: 24px;">
+  <div class="container">
+    <div class="collection-toolbar">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        {%- if section.settings.show_character_filter -%}
+          <div class="filter-pills" aria-label="Filter by Character">
+            <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-right:6px;">Character:</span>
+            <button type="button" class="filter-pill is-active" data-filter-character="all">All</button>
+            <button type="button" class="filter-pill" data-filter-character="snoopy">Snoopy</button>
+            <button type="button" class="filter-pill" data-filter-character="pokemon">Pokémon</button>
+            <button type="button" class="filter-pill" data-filter-character="mickey">Mickey Mouse</button>
+          </div>
+        {%- endif -%}
+
+        <div class="filter-pills" aria-label="Filter by Product Category">
+          <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-right:6px;">Product:</span>
+          <button type="button" class="filter-pill is-active" data-filter-category="all">All</button>
+          <button type="button" class="filter-pill" data-filter-category="desk-mat">Desk Mats</button>
+          <button type="button" class="filter-pill" data-filter-category="phone-case">Phone Cases</button>
+          <button type="button" class="filter-pill" data-filter-category="blanket">Blankets</button>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:16px;">
+        <span id="CollectionCount" style="font-size:0.8125rem; color:var(--color-text-muted);">
+          {{ collection.products_count }} products
+        </span>
+        <label for="CollectionSortSelect" class="visually-hidden">{{ 'collections.sort_by' | t }}</label>
+        <select id="CollectionSortSelect" class="collection-sort-select">
+          <option value="featured">Sort: Featured</option>
+          <option value="best-selling">Best Selling</option>
+          <option value="price-ascending">Price: Low to High</option>
+          <option value="price-descending">Price: High to Low</option>
+          <option value="created-descending">Newest</option>
+        </select>
+      </div>
+    </div>
+
+    {%- paginate collection.products by 24 -%}
+      <div id="CollectionProductGrid" class="product-grid">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product, index: forloop.index0 %}
+        {%- else -%}
+          <p style="grid-column:1/-1; padding:48px 0; text-align:center; color:var(--color-text-muted);">
+            {{ 'collections.empty' | t }}
+          </p>
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <nav aria-label="Pagination" style="display:flex; justify-content:center; gap:12px; margin-top:48px;">
+          {%- if paginate.previous -%}
+            <a href="{{ paginate.previous.url }}" class="btn btn-secondary btn-sm">Previous</a>
+          {%- endif -%}
+          <span style="display:inline-flex; align-items:center; font-size:0.875rem;">
+            Page {{ paginate.current_page }} of {{ paginate.pages }}
+          </span>
+          {%- if paginate.next -%}
+            <a href="{{ paginate.next.url }}" class="btn btn-secondary btn-sm">Next</a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Product Grid",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_character_filter",
+      "label": "Show character filter pills",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

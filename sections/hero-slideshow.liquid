@@ -1,0 +1,165 @@
+<section class="hero-slideshow" data-hero-slideshow aria-label="Featured Character Collections">
+  <div class="hero-slideshow__track">
+    {%- for block in section.blocks -%}
+      {%- assign theme_variant = block.settings.character_theme | default: 'snoopy' -%}
+      <div
+        class="hero-slide hero-slide--{{ theme_variant }}{% if forloop.first %} is-active{% endif %}"
+        aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+        {{ block.shopify_attributes }}
+      >
+        <div class="hero-slide__content">
+          {%- if block.settings.eyebrow != blank -%}
+            <span class="hero-slide__tag">{{ block.settings.eyebrow }}</span>
+          {%- endif -%}
+
+          <h1 class="hero-slide__headline">{{ block.settings.headline }}</h1>
+
+          {%- if block.settings.subtext != blank -%}
+            <p class="hero-slide__subtext">{{ block.settings.subtext }}</p>
+          {%- endif -%}
+
+          <div class="hero-slide__actions">
+            <a href="{{ block.settings.link }}" class="btn btn-primary">
+              {{ block.settings.cta_label | default: 'Shop Collection' }}
+            </a>
+            {%- if block.settings.secondary_link != blank -%}
+              <a href="{{ block.settings.secondary_link }}" class="btn btn-secondary">
+                {{ block.settings.secondary_label | default: 'View All' }}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <a href="{{ block.settings.link }}" class="hero-slide__media" aria-label="{{ block.settings.headline | escape }}">
+          {%- if block.settings.image != blank -%}
+            <img
+              class="hero-slide__img"
+              src="{{ block.settings.image | image_url: width: 1600 }}"
+              alt="{{ block.settings.headline | escape }}"
+              {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            >
+          {%- else -%}
+            <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:40px; background:rgba(255,255,255,0.45); font-family:var(--font-heading); font-size:1.25rem; text-transform:uppercase; letter-spacing:0.08em;">
+              {{ block.settings.eyebrow | default: 'Editorial Collection Visual' }}
+            </div>
+          {%- endif -%}
+        </a>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="hero-slideshow__controls">
+      <div class="hero-slideshow__dots">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="hero-slideshow__dot{% if forloop.first %} is-active{% endif %}"
+            aria-label="Go to slide {{ forloop.index }}"
+          ></button>
+        {%- endfor -%}
+      </div>
+      <div class="hero-slideshow__arrows">
+        <button type="button" class="hero-slideshow__arrow" data-hero-prev aria-label="Previous slide">
+          {% render 'icon', name: 'arrow-left' %}
+        </button>
+        <button type="button" class="hero-slideshow__arrow" data-hero-next aria-label="Next slide">
+          {% render 'icon', name: 'arrow-right' %}
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+<div class="character-marquee" aria-hidden="true">
+  <div class="character-marquee__track">
+    <span>SNOOPY / PEANUTS ARCHIVE</span><span>✦</span>
+    <span>POKÉMON KANTO RETRO</span><span>✦</span>
+    <span>MICKEY MOUSE 1928</span><span>✦</span>
+    <span>4MM STITCHED DESK MATS</span><span>✦</span>
+    <span>TOUGH &amp; MAGSAFE PHONE CASES</span><span>✦</span>
+    <span>VELVETEEN · SHERPA · WOVEN BLANKETS</span><span>✦</span>
+    <span>SNOOPY / PEANUTS ARCHIVE</span><span>✦</span>
+    <span>POKÉMON KANTO RETRO</span><span>✦</span>
+    <span>MICKEY MOUSE 1928</span><span>✦</span>
+    <span>4MM STITCHED DESK MATS</span><span>✦</span>
+    <span>TOUGH &amp; MAGSAFE PHONE CASES</span><span>✦</span>
+    <span>VELVETEEN · SHERPA · WOVEN BLANKETS</span><span>✦</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Character Hero Slideshow",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Character Banner",
+      "settings": [
+        {
+          "type": "select",
+          "id": "character_theme",
+          "label": "Character theme palette",
+          "options": [
+            { "value": "snoopy", "label": "Snoopy / Peanuts (Cream, Yellow, Black & Red)" },
+            { "value": "pokemon", "label": "Pokémon (Vibrant Yellow & Electric Blue)" },
+            { "value": "mickey", "label": "Mickey Mouse (Classic Red, Black & Cream)" }
+          ],
+          "default": "snoopy"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Collection badge",
+          "default": "Snoopy / Peanuts Collection"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Headline",
+          "default": "A Little Nostalgia. A Lot of Personality."
+        },
+        {
+          "type": "textarea",
+          "id": "subtext",
+          "label": "Supporting copy",
+          "default": "Collector edition vintage comic editions across stitched-edge desk mats, protective phone cases, and woven jacquard blankets."
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Primary button label",
+          "default": "Explore Snoopy"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection link"
+        },
+        {
+          "type": "text",
+          "id": "secondary_label",
+          "label": "Secondary button label",
+          "default": "Shop Desk Mats"
+        },
+        {
+          "type": "url",
+          "id": "secondary_link",
+          "label": "Secondary link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Banner photography"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Character Hero Slideshow"
+    }
+  ]
+}
+{% endschema %}

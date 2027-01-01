@@ -1,0 +1,309 @@
+{
+  "sections": {
+    "hero-slideshow": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "snoopy-slide": {
+          "type": "slide",
+          "settings": {
+            "character_theme": "snoopy",
+            "eyebrow": "Snoopy / Peanuts Collection",
+            "headline": "A Little Nostalgia. A Lot of Personality.",
+            "subtext": "Vintage comic-strip poise in cream, soft yellow, black, and red. Collector edition desk mats, phone cases, and woven throws.",
+            "cta_label": "Shop Snoopy",
+            "link": "/collections/snoopy",
+            "secondary_label": "Snoopy Desk Mats",
+            "secondary_link": "/collections/snoopy?category=desk-mats"
+          }
+        },
+        "pokemon-slide": {
+          "type": "slide",
+          "settings": {
+            "character_theme": "pokemon",
+            "eyebrow": "Pokémon Collection",
+            "headline": "Bring Your Favorite Adventure Home.",
+            "subtext": "Vibrant yellow and electric blue retro comic-book aesthetics engineered for everyday carry and creative setups.",
+            "cta_label": "Shop Pokémon",
+            "link": "/collections/pokemon",
+            "secondary_label": "Pokémon Phone Cases",
+            "secondary_link": "/collections/pokemon?category=phone-cases"
+          }
+        },
+        "mickey-slide": {
+          "type": "slide",
+          "settings": {
+            "character_theme": "mickey",
+            "eyebrow": "Mickey Mouse Collection",
+            "headline": "Timeless Characters. Everyday Magic.",
+            "subtext": "Classic red, black, and cream vintage animation editions crafted for modern living spaces and desks.",
+            "cta_label": "Shop Mickey Mouse",
+            "link": "/collections/mickey-mouse",
+            "secondary_label": "Mickey Blankets",
+            "secondary_link": "/collections/mickey-mouse?category=blankets"
+          }
+        }
+      },
+      "block_order": ["snoopy-slide", "pokemon-slide", "mickey-slide"],
+      "settings": {}
+    },
+    "shop-by-character": {
+      "type": "shop-by-character",
+      "blocks": {
+        "char-snoopy": {
+          "type": "character",
+          "settings": {
+            "eyebrow": "Peanuts Archive",
+            "title": "Snoopy / Peanuts",
+            "description": "Sunday-strip line art and nostalgic cream, yellow, and red editions.",
+            "cta_label": "Explore Snoopy",
+            "link": "/collections/snoopy",
+            "bg_color": "#F7F3E9"
+          }
+        },
+        "char-pokemon": {
+          "type": "character",
+          "settings": {
+            "eyebrow": "Kanto Retro",
+            "title": "Pokémon",
+            "description": "High-voltage yellow and electric blue comic-inspired desk & carry gear.",
+            "cta_label": "Explore Pokémon",
+            "link": "/collections/pokemon",
+            "bg_color": "#FFF9E2"
+          }
+        },
+        "char-mickey": {
+          "type": "character",
+          "settings": {
+            "eyebrow": "Animation Heritage",
+            "title": "Mickey Mouse",
+            "description": "Iconic red, black, and cream editions across home textiles and tech.",
+            "cta_label": "Explore Mickey Mouse",
+            "link": "/collections/mickey-mouse",
+            "bg_color": "#FAF6EE"
+          }
+        }
+      },
+      "block_order": ["char-snoopy", "char-pokemon", "char-mickey"],
+      "settings": {
+        "eyebrow": "Character First",
+        "title": "Shop by Character"
+      }
+    },
+    "shop-by-product": {
+      "type": "shop-by-product",
+      "blocks": {
+        "cat-deskmats": {
+          "type": "category",
+          "settings": {
+            "spec": "9\"×8\" to 16\"×32\" · Anti-Fray Stitch",
+            "title": "Desk Mats",
+            "description": "Extended studio desk mats with high-definition archival ink printing.",
+            "link": "/collections/desk-mats"
+          }
+        },
+        "cat-phonecases": {
+          "type": "category",
+          "settings": {
+            "spec": "Tough & MagSafe · iPhone & Galaxy",
+            "title": "Phone Cases",
+            "description": "Precision-molded cases for Apple iPhone and Samsung Galaxy S26 series.",
+            "link": "/collections/phone-cases"
+          }
+        },
+        "cat-blankets": {
+          "type": "category",
+          "settings": {
+            "spec": "Woven, Sherpa & Velveteen · 3 Sizes",
+            "title": "Blankets",
+            "description": "Heavyweight collector throws woven and printed to order.",
+            "link": "/collections/blankets"
+          }
+        }
+      },
+      "block_order": ["cat-deskmats", "cat-phonecases", "cat-blankets"],
+      "settings": {
+        "eyebrow": "Three Core Formats",
+        "title": "Shop by Product"
+      }
+    },
+    "category-desk-mats": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Category · Desk Mats",
+        "title": "Desk Mats",
+        "collection": "desk-mats",
+        "layout": "scroll",
+        "products_to_show": 12,
+        "link_label": "Shop All Desk Mats"
+      }
+    },
+    "category-phone-cases": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Category · Phone Cases",
+        "title": "Phone Cases",
+        "collection": "phone-cases",
+        "layout": "scroll",
+        "products_to_show": 16,
+        "link_label": "Shop All Phone Cases"
+      }
+    },
+    "category-blankets": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Category · Blankets",
+        "title": "Blankets",
+        "collection": "blankets",
+        "layout": "scroll",
+        "products_to_show": 12,
+        "link_label": "Shop All Blankets"
+      }
+    },
+    "trending-products": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Most Wanted",
+        "title": "Trending Products",
+        "collection": "trending",
+        "layout": "scroll",
+        "products_to_show": 12,
+        "link_label": "Shop Trending"
+      }
+    },
+    "featured-snoopy": {
+      "type": "character-spotlight",
+      "settings": {
+        "eyebrow": "Featured Character",
+        "title": "Featured Snoopy Collection",
+        "description": "Nostalgic Sunday-strip artwork rendered on cream, soft yellow, black, and red studio pieces.",
+        "collection": "snoopy",
+        "link": "/collections/snoopy",
+        "cta_label": "Shop Snoopy",
+        "surface_color": "#F7F3E9",
+        "accent_color": "#D62828"
+      }
+    },
+    "featured-pokemon": {
+      "type": "character-spotlight",
+      "settings": {
+        "eyebrow": "Featured Character",
+        "title": "Featured Pokémon Collection",
+        "description": "Vibrant yellow and electric blue retro comic-book editions built for daily adventures.",
+        "collection": "pokemon",
+        "link": "/collections/pokemon",
+        "cta_label": "Shop Pokémon",
+        "surface_color": "#FFF9E2",
+        "accent_color": "#2A75BB"
+      }
+    },
+    "featured-mickey": {
+      "type": "character-spotlight",
+      "settings": {
+        "eyebrow": "Featured Character",
+        "title": "Featured Mickey Mouse Collection",
+        "description": "Classic red, black, and cream animation heritage reimagined for modern interiors.",
+        "collection": "mickey-mouse",
+        "link": "/collections/mickey-mouse",
+        "cta_label": "Shop Mickey Mouse",
+        "surface_color": "#FAF6EE",
+        "accent_color": "#D91E2A"
+      }
+    },
+    "best-sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Collector Favorites",
+        "title": "Best Sellers",
+        "collection": "best-sellers",
+        "layout": "scroll",
+        "products_to_show": 12,
+        "link_label": "View Best Sellers"
+      }
+    },
+    "new-arrivals": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Just Dropped · Latest Designs",
+        "title": "New Arrivals",
+        "collection": "new-arrivals",
+        "layout": "scroll",
+        "products_to_show": 20,
+        "link_label": "View All New Arrivals"
+      }
+    },
+    "lifestyle-editorial": {
+      "type": "editorial-banner",
+      "settings": {
+        "eyebrow": "Editorial Lookbook",
+        "title": "Timeless Animation, Elevated for Everyday Spaces.",
+        "text": "Every TOONPOP release is produced to order with collector edition artwork, archival pigments, and tactile materials built for daily use.",
+        "cta_label": "Explore All Collections",
+        "link": "/collections/all"
+      }
+    },
+    "trust-pillars": {
+      "type": "trust-pillars",
+      "blocks": {
+        "p1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Collector Edition",
+            "text": "Commercial rights secured for Peanuts, Pokémon, and Mickey Mouse editions."
+          }
+        },
+        "p2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Printed to Order",
+            "text": "Zero overproduction. Each desk mat, case, and blanket is crafted per order."
+          }
+        },
+        "p3": {
+          "type": "pillar",
+          "settings": {
+            "title": "Archival Materials",
+            "text": "4mm stitched neoprene, dual-layer polycarbonate, and heavyweight jacquard weaves."
+          }
+        },
+        "p4": {
+          "type": "pillar",
+          "settings": {
+            "title": "Global Dispatch",
+            "text": "Tracked worldwide shipping with multi-currency checkout and 7-day exchanges."
+          }
+        }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": {
+        "eyebrow": "Product Quality & Trust",
+        "title": "Built to Collect. Made to Use."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Collector Dispatch",
+        "title": "Early Access to New Character Drops.",
+        "subtitle": "Receive release alerts for Snoopy, Pokémon, and Mickey Mouse editions.",
+        "button_label": "Subscribe"
+      }
+    }
+  },
+  "order": [
+    "hero-slideshow",
+    "new-arrivals",
+    "shop-by-character",
+    "shop-by-product",
+    "category-phone-cases",
+    "category-desk-mats",
+    "category-blankets",
+    "trending-products",
+    "featured-snoopy",
+    "featured-pokemon",
+    "featured-mickey",
+    "best-sellers",
+    "lifestyle-editorial",
+    "trust-pillars",
+    "newsletter"
+  ]
+}

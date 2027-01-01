@@ -1,0 +1,17 @@
+{
+  "paypal": {
+    "enabled": true,
+    "mode": "Sandbox",
+    "clientId": "HHZA3K372NGYS",
+    "email": "zalavadiyaanand@gmail.com"
+  },
+  "razorpay": {
+    "enabled": false,
+    "mode": "Test",
+    "keyId": "",
+    "keySecret": ""
+  },
+  "cod": {
+    "enabled": false
+  }
+}

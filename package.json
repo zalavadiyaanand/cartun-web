@@ -1,0 +1,12 @@
+{
+  "name": "toonpop-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node dev-preview/server.mjs"
+  },
+  "dependencies": {
+    "liquidjs": "^10.19.0"
+  }
+}

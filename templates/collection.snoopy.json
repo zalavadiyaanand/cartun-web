@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "eyebrow": "Peanuts Archive · Vintage Comic Edition",
+        "custom_title": "Snoopy / Peanuts Collection",
+        "custom_description": "Nostalgic Sunday-strip line art rendered in cream, soft yellow, black, and red across stitched-edge desk mats, protective phone cases, and woven jacquard blankets.",
+        "bg_color": "#F7F3E9",
+        "accent_color": "#D62828"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "show_character_filter": false
+      }
+    }
+  },
+  "order": ["banner", "product-grid"]
+}

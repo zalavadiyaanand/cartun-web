@@ -1,0 +1,17 @@
+<div id="WishlistDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="{{ 'header.wishlist' | t }}" aria-hidden="true">
+  <div class="drawer__backdrop" data-drawer-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__header">
+      <h2 class="font-heading" style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.06em;">
+        {{ 'header.wishlist' | t }} (<span data-wishlist-count>0</span>)
+      </h2>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+    <div id="WishlistDrawerBody" class="drawer__body"></div>
+    <div class="drawer__footer">
+      <a href="/pages/wishlist" class="btn btn-secondary btn-full btn-sm">Open Full Wishlist Page</a>
+    </div>
+  </div>
+</div>

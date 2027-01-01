@@ -1,0 +1,53 @@
+<section
+  class="collection-hero"
+  style="background-color: {{ section.settings.bg_color | default: '#F7F7F7' }};"
+>
+  <div class="container collection-hero__inner">
+    <div>
+      <span class="section-eyebrow" style="color: {{ section.settings.accent_color | default: '#595959' }};">
+        {{ section.settings.eyebrow | default: 'Collector Edition Collection' }}
+      </span>
+      <h1 class="section-title" style="font-size:clamp(2rem, 3.8vw, 3.2rem); margin-bottom:14px;">
+        {{ section.settings.custom_title | default: collection.title }}
+      </h1>
+      <p style="margin:0 0 22px; max-width:52ch; color:rgba(17,17,17,0.82); line-height:1.6;">
+        {{ section.settings.custom_description | default: collection.description }}
+      </p>
+
+      <div class="filter-pills">
+        <a href="{{ collection.url }}" class="filter-pill is-active">All Pieces</a>
+        <a href="{{ collection.url }}?category=desk-mats" class="filter-pill">Desk Mats</a>
+        <a href="{{ collection.url }}?category=phone-cases" class="filter-pill">Phone Cases</a>
+        <a href="{{ collection.url }}?category=blankets" class="filter-pill">Blankets</a>
+        <a href="/collections/best-sellers" class="filter-pill">Best Sellers</a>
+        <a href="/collections/new-arrivals" class="filter-pill">New Arrivals</a>
+      </div>
+    </div>
+
+    <div class="collection-hero__media">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="{{ collection.title | escape }}">
+      {%- elsif collection.image != blank -%}
+        <img src="{{ collection.image | image_url: width: 1200 }}" alt="{{ collection.title | escape }}">
+      {%- else -%}
+        <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-weight:700; font-size:1.25rem;">
+          {{ section.settings.custom_title | default: collection.title }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Collector Edition Collection" },
+    { "type": "text", "id": "custom_title", "label": "Custom title (optional)" },
+    { "type": "textarea", "id": "custom_description", "label": "Custom introduction (optional)" },
+    { "type": "image_picker", "id": "image", "label": "Custom banner image" },
+    { "type": "color", "id": "bg_color", "label": "Banner background color", "default": "#F7F7F7" },
+    { "type": "color", "id": "accent_color", "label": "Eyebrow accent color", "default": "#111111" }
+  ]
+}
+{% endschema %}

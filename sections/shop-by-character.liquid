@@ -1,0 +1,80 @@
+<section class="section-spacing" id="shop-by-character">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">{{ section.settings.eyebrow | default: 'Character First' }}</span>
+        <h2 class="section-title">{{ section.settings.title | default: 'Shop by Character' }}</h2>
+      </div>
+      <a href="/collections/all" class="section-link">{{ 'general.view_all' | t }}</a>
+    </div>
+
+    <div class="character-grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link }}" class="character-card" {{ block.shopify_attributes }}>
+          <div class="character-card__media" style="background-color: {{ block.settings.bg_color | default: '#F7F7F7' }};">
+            {%- if block.settings.image != blank -%}
+              <img
+                class="character-card__img"
+                src="{{ block.settings.image | image_url: width: 900 }}"
+                alt="{{ block.settings.title | escape }}"
+                loading="lazy"
+              >
+            {%- else -%}
+              <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:1.25rem; font-weight:700;">
+                {{ block.settings.title }}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="character-card__body">
+            <span class="character-card__eyebrow">{{ block.settings.eyebrow }}</span>
+            <h3 class="character-card__title">{{ block.settings.title }}</h3>
+            <p class="character-card__desc">{{ block.settings.description }}</p>
+            <span class="character-card__cta">
+              {{ block.settings.cta_label | default: 'Explore Collection' }}
+              {% render 'icon', name: 'arrow-right' %}
+            </span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Character",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Curated Universes"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop by Character"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "character",
+      "name": "Character Collection",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Peanuts Archive" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Snoopy / Peanuts" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Classic Sunday-strip line art on desk mats, phone cases & woven throws." },
+        { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Explore Snoopy" },
+        { "type": "url", "id": "link", "label": "Collection link" },
+        { "type": "color", "id": "bg_color", "label": "Fallback surface color", "default": "#F7F3E9" },
+        { "type": "image_picker", "id": "image", "label": "Collection image" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Shop by Character" }
+  ]
+}
+{% endschema %}

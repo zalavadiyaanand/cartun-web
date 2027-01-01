@@ -1,0 +1,362 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign character_label = product.metafields.custom.character.value | default: product.vendor
+  assign character_lower = character_label | downcase
+  if character_lower contains 'snoopy' or character_lower contains 'peanuts'
+    assign character_handle = 'snoopy'
+  elsif character_lower contains 'pok'
+    assign character_handle = 'pokemon'
+  elsif character_lower contains 'mickey'
+    assign character_handle = 'mickey-mouse'
+  else
+    assign character_handle = character_label | handleize
+  endif
+  assign has_discount = false
+  if current_variant.compare_at_price > current_variant.price
+    assign has_discount = true
+  endif
+-%}
+
+<section
+  class="section-spacing"
+  style="padding-top:32px;"
+  data-pdp-product
+  data-handle="{{ product.handle }}"
+  data-title="{{ product.title | escape }}"
+  data-url="{{ product.url }}"
+  data-image="{{ product.featured_image | image_url: width: 600 }}"
+  data-price="{{ current_variant.price | money }}"
+  data-character="{{ character_label | escape }}"
+>
+  <div class="container">
+    <nav aria-label="Breadcrumb" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--color-text-muted); margin-bottom:24px;">
+      <a href="{{ routes.root_url }}">Home</a> /
+      <a href="/collections/{{ character_handle }}">{{ character_label }}</a> /
+      <span style="color:#111111;">{{ product.title }}</span>
+    </nav>
+
+    <div class="pdp-grid">
+      <!-- Gallery + Image Zoom + Lifestyle Mockups -->
+      <div class="pdp-gallery">
+        <div class="pdp-thumbs">
+          {%- for media in product.images -%}
+            <button
+              type="button"
+              class="pdp-thumb{% if forloop.first %} is-active{% endif %}"
+              data-pdp-thumb
+              data-src="{{ media | image_url: width: 1200 }}"
+              data-alt="{{ media.alt | default: product.title | escape }}"
+              aria-label="View image {{ forloop.index }}"
+            >
+              <img src="{{ media | image_url: width: 240 }}" alt="{{ media.alt | default: product.title | escape }}">
+            </button>
+          {%- endfor -%}
+        </div>
+
+        <div class="pdp-main-media" data-pdp-main-media title="Click to zoom">
+          {%- if product.featured_image != blank -%}
+            <img
+              data-pdp-main-img
+              src="{{ product.featured_image | image_url: width: 1200 }}"
+              alt="{{ product.featured_image.alt | default: product.title | escape }}"
+            >
+            <span class="pdp-zoom-hint">Click to Zoom</span>
+          {%- else -%}
+            <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:32px; font-family:var(--font-heading);">
+              {{ product.title }}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Product Info & Purchase Controls -->
+      <div class="pdp-info">
+        <a href="/collections/{{ character_handle }}" class="pdp-character">
+          {{ character_label }} Collection
+        </a>
+        <h1 class="pdp-title">{{ product.title }}</h1>
+
+        <div class="pdp-price">
+          <span data-pdp-price>{{ current_variant.price | money }}</span>
+          <span
+            data-pdp-compare-price
+            class="product-card__price--compare"
+            style="{% unless has_discount %}display:none;{% endunless %}"
+          >
+            {{ current_variant.compare_at_price | money }}
+          </span>
+        </div>
+
+        {% form 'product', product, id: 'PDPProductForm', data-ajax-cart: '' %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              {%- assign opt_name_lower = option.name | downcase -%}
+              <div class="pdp-option-group" data-option-index="{{ forloop.index0 }}">
+                <div class="pdp-option-header">
+                  <span>{{ option.name }}: <strong data-option-selected-label>{{ option.selected_value }}</strong></span>
+                  {%- if opt_name_lower contains 'size' or opt_name_lower contains 'model' -%}
+                    <button type="button" data-drawer-open="SizeGuideModal" style="text-decoration:underline; font-size:0.75rem; font-weight:500; text-transform:none;">
+                      {{ 'products.size_guide' | t }}
+                    </button>
+                  {%- endif -%}
+                </div>
+
+                {%- if opt_name_lower contains 'model' or opt_name_lower contains 'brand' or option.values.size > 5 -%}
+                  <select class="pdp-select" data-variant-select>
+                    {%- for value in option.values -%}
+                      <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>
+                        {{ value }}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                {%- else -%}
+                  <div class="pdp-option-values">
+                    {%- for value in option.values -%}
+                      <button
+                        type="button"
+                        class="pdp-option-btn{% if option.selected_value == value %} is-selected{% endif %}"
+                        data-value="{{ value | escape }}"
+                      >
+                        {{ value }}
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          {%- assign designs = product.metafields.custom.designs.value -%}
+          {%- if designs.size > 0 -%}
+            <div class="pdp-option-group" data-design-group>
+              <div class="pdp-option-header">
+                <span>Design: <strong data-design-selected-label>Select an option</strong></span>
+              </div>
+              <select class="pdp-select" data-design-select required>
+                <option value="" selected disabled>Select an option</option>
+                {%- for d in designs -%}
+                  <option value="{{ d.label | escape }}" data-design-image="{{ d.image | escape }}">
+                    {{ d.label }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+
+          {%- assign pers = product.metafields.custom.personalization.value -%}
+          {%- if pers.enabled -%}
+            <div class="pdp-option-group" data-personalization-group style="border:1px solid #111111; padding:14px; background:var(--color-surface); margin-bottom:20px;">
+              <div class="pdp-option-header" style="margin-bottom:10px;">
+                <span>Personalize Your Item</span>
+              </div>
+              <div style="display:grid; gap:10px;">
+                {%- for field in pers.fields -%}
+                  <div>
+                    <label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:4px;">{{ field.label }}</label>
+                    {%- if field.type == 'file' -%}
+                      <input type="file" accept="image/*" data-pers-file data-pers-label="{{ field.label | escape }}" style="width:100%; padding:6px; border:1px dashed #111111; background:#FFFFFF;">
+                    {%- else -%}
+                      <input type="text" data-pers-text data-pers-label="{{ field.label | escape }}" placeholder="Enter {{ field.label | escape }}..." style="width:100%; height:40px; padding:0 12px; border:1px solid #111111; background:#FFFFFF;">
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="pdp-buy-row">
+            <div class="qty-selector">
+              <button type="button" data-qty-btn="-1" aria-label="Decrease quantity">−</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}">
+              <button type="button" data-qty-btn="1" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              data-pdp-add-btn
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}
+                {{ 'products.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+
+          <div class="pdp-secondary-actions">
+            {{ form | payment_button }}
+            {%- if settings.enable_wishlist -%}
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-wishlist-toggle
+                data-product-handle="{{ product.handle }}"
+                data-product-title="{{ product.title | escape }}"
+                data-product-url="{{ product.url }}"
+                data-product-image="{{ product.featured_image | image_url: width: 600 }}"
+                data-product-price="{{ current_variant.price | money }}"
+                data-product-character="{{ character_label | escape }}"
+                aria-label="{{ 'products.add_to_wishlist' | t }}"
+              >
+                {% render 'icon', name: 'heart' %}
+                <span>Wishlist</span>
+              </button>
+            {%- endif -%}
+          </div>
+        {% endform %}
+
+        {%- if product.description != blank -%}
+          <div style="margin-bottom:20px; font-size:0.9375rem; color:var(--color-text-muted); line-height:1.65;">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        <div class="pdp-highlights">
+          <div class="pdp-highlight-row"><span>Edition</span><strong>Collector Edition {{ character_label }}</strong></div>
+          <div class="pdp-highlight-row"><span>Production</span><strong>Printed to Order (2–4 Business Days)</strong></div>
+          <div class="pdp-highlight-row"><span>Shipping</span><strong>Tracked Worldwide · Free Over {{ settings.free_shipping_threshold | default: 75 | times: 100 | money }}</strong></div>
+        </div>
+
+        <div class="pdp-accordions">
+          <details class="pdp-accordion" open>
+            <summary>{{ 'products.specifications' | t }} <span>+</span></summary>
+            <div class="pdp-accordion__body">
+              {{ product.metafields.custom.specifications.value | default: 'Collector edition character edition. Printed to order with archival-grade inks for long-lasting color clarity and detail.' }}
+            </div>
+          </details>
+
+          <details class="pdp-accordion">
+            <summary>{{ 'products.materials' | t }} <span>+</span></summary>
+            <div class="pdp-accordion__body">
+              {{ product.metafields.custom.materials.value | default: 'Desk Mats: 4mm anti-slip natural rubber base with micro-woven polyester surface and anti-fray stitched edges. Phone Cases: Dual-layer impact-resistant polycarbonate + TPU bumper. Blankets: 100% heavyweight woven cotton jacquard or ultra-plush sherpa fleece.' }}
+            </div>
+          </details>
+
+          <details class="pdp-accordion">
+            <summary>{{ 'products.shipping' | t }} <span>+</span></summary>
+            <div class="pdp-accordion__body">
+              {{ product.metafields.custom.shipping.value | default: 'Printed to order within 2–4 business days. Worldwide tracked shipping arrives in 5–9 business days. Free express shipping on orders over $75.' }}
+            </div>
+          </details>
+
+          <details class="pdp-accordion">
+            <summary>{{ 'products.care' | t }} <span>+</span></summary>
+            <div class="pdp-accordion__body">
+              {{ product.metafields.custom.care.value | default: 'Desk Mats: Spot clean with damp cloth and mild soap; air dry flat. Phone Cases: Wipe with soft microfiber cloth. Blankets: Machine wash cold gentle cycle, tumble dry low.' }}
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews Section (App / Metafield Integrated, No Fake Reviews) -->
+<section class="section-spacing section-border-top">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Verified Buyers</span>
+        <h2 class="section-title">{{ 'products.reviews' | t }}</h2>
+      </div>
+    </div>
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}
+        {% render block %}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if section.blocks.size == 0 -%}
+      <p style="color:var(--color-text-muted); font-size:0.9375rem;">
+        No verified reviews yet for this edition. Connect a Shopify Product Reviews app block in the Theme Customizer to collect and display verified customer reviews.
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+<!-- Related Products from the Same Character Collection -->
+{%- assign related_col = collections[character_handle] -%}
+{%- if related_col != blank and related_col.products.size > 1 -%}
+  <section class="section-spacing section-border-top">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">{{ character_label }} Collection</span>
+          <h2 class="section-title">{{ 'products.related_products' | t }}</h2>
+        </div>
+        <a href="{{ related_col.url }}" class="section-link">View Collection</a>
+      </div>
+      <div class="product-grid">
+        {%- assign shown = 0 -%}
+        {%- for rel in related_col.products -%}
+          {%- if rel.handle != product.handle and shown < 4 -%}
+            {% render 'product-card', product: rel, index: shown %}
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+<!-- Recently Viewed Products -->
+<section class="section-spacing section-border-top">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Your History</span>
+        <h2 class="section-title">{{ 'products.recently_viewed' | t }}</h2>
+      </div>
+    </div>
+    <div id="RecentlyViewedGrid" class="product-grid"></div>
+  </div>
+</section>
+
+<!-- Size Guide Modal -->
+<div id="SizeGuideModal" class="modal" role="dialog" aria-modal="true" aria-label="{{ 'products.size_guide' | t }}" aria-hidden="true">
+  <div class="modal__backdrop" data-drawer-close></div>
+  <div class="modal__dialog">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid var(--color-border); padding-bottom:12px;">
+      <h2 class="font-heading" style="font-size:1.25rem;">{{ 'products.size_guide' | t }}</h2>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+    <div style="display:grid; gap:20px; font-size:0.875rem;">
+      <div>
+        <h3 class="font-heading" style="font-size:0.95rem; margin-bottom:6px;">Desk Mats</h3>
+        <p style="margin:0; color:var(--color-text-muted);">9" × 8" (Compact Mousepad) · 12" × 18" · 12" × 22" · 16" × 32" (Extended Studio)</p>
+      </div>
+      <div>
+        <h3 class="font-heading" style="font-size:0.95rem; margin-bottom:6px;">Phone Cases</h3>
+        <p style="margin:0; color:var(--color-text-muted);">Tough &amp; MagSafe precision-molded cases for iPhone 13–18 series (including 16e, 17e, 17 Air) and Samsung Galaxy S26 / S26 Plus / S26 Ultra. Check your device Settings &gt; About before ordering.</p>
+      </div>
+      <div>
+        <h3 class="font-heading" style="font-size:0.95rem; margin-bottom:6px;">Blankets</h3>
+        <p style="margin:0; color:var(--color-text-muted); line-height:1.6;">
+          <strong>Velveteen Blanket:</strong> 30 × 40 in · 50 × 60 in · 60 × 80 in<br>
+          <strong>Sherpa Blanket:</strong> 30 × 40 in · 50 × 60 in · 60 × 80 in<br>
+          <strong>Woven Blanket:</strong> 37 × 52 in · 50 × 60 in · 60 × 80 in
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="ProductVariantsJSON" type="application/json">
+  {{ product.variants | json }}
+</script>
+
+{% schema %}
+{
+  "name": "Product Details",
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

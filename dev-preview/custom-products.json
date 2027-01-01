@@ -1,0 +1,41 @@
+[
+  {
+    "id": 5182,
+    "handle": "mickey-mouse-black-and-white-cartoon-face-pattern-blanke-d104",
+    "sku": "D-104",
+    "title": "Mickey Mouse — Black and White Cartoon Face Pattern Blanket",
+    "vendor": "Mickey Mouse",
+    "type": "Desk Mat",
+    "price": "32.68",
+    "compare_at_price": "44.00",
+    "image": "https://i.etsystatic.com/67693337/r/il/042b5d/8965426443/il_fullxfull.8965426443_bxl4.jpg",
+    "images": [
+      "https://i.etsystatic.com/67693337/r/il/042b5d/8965426443/il_fullxfull.8965426443_bxl4.jpg",
+      "https://i.etsystatic.com/67693337/r/il/1fbd42/8965426569/il_fullxfull.8965426569_jgxm.jpg",
+      "https://i.etsystatic.com/67693337/r/il/3e301f/8965426259/il_fullxfull.8965426259_nakh.jpg",
+      "https://i.etsystatic.com/67693337/r/il/ede213/8917651852/il_fullxfull.8917651852_t82w.jpg",
+      "https://i.etsystatic.com/67693337/r/il/af570e/8965426585/il_fullxfull.8965426585_hsgx.jpg"
+    ],
+    "description": "Celebrate a timeless cartoon icon with this Mickey Mouse blanket. Featuring a repeating black-and-white pattern of Mickey's cheerful face, this bold monochrome design is perfect for Disney fans, classic animation lovers, and anyone looking for playful character decor. Crafted with ultra-soft, fade-resistant fibers for rich color depth and everyday comfort.",
+    "specifications": "Ultra-soft fade-resistant textile with rich color depth. Available in Velveteen, Sherpa, and Woven sizes.",
+    "materials": "100% heavyweight woven cotton jacquard or ultra-plush fleece fibers.",
+    "shipping": "Produced to order within 2–4 business days. Tracked worldwide shipping arrives in 5–9 business days.",
+    "care": "Machine wash cold (max 30°C / 90°F) on gentle cycle with mild detergent. Non-chlorine bleach as needed. Tumble dry low.",
+    "disabledOptions": [],
+    "variantPrices": {
+      "9\" x 8\"": "14.96",
+      "12\" x 18\"": "22.95",
+      "12\" x 22\"": "25.95",
+      "16\" x 32\"": "30.95"
+    },
+    "personalization": {
+      "enabled": true,
+      "fields": [
+        {
+          "label": "Custom Name",
+          "type": "text"
+        }
+      ]
+    }
+  }
+]

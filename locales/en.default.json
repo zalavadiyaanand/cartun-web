@@ -1,0 +1,72 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "search": "Search",
+    "search_placeholder": "Search Snoopy, Pokémon, Mickey, Desk Mats...",
+    "no_results": "No products found matching your search.",
+    "view_all": "View All",
+    "loading": "Loading..."
+  },
+  "header": {
+    "home": "Home",
+    "shop_by_character": "Shop by Character",
+    "desk_mats": "Desk Mats",
+    "phone_cases": "Phone Cases",
+    "blankets": "Blankets",
+    "new_arrivals": "New Arrivals",
+    "best_sellers": "Best Sellers",
+    "account": "Account",
+    "wishlist": "Wishlist",
+    "cart": "Cart"
+  },
+  "products": {
+    "add_to_cart": "Add to Cart",
+    "buy_now": "Buy Now",
+    "sold_out": "Sold Out",
+    "unavailable": "Unavailable",
+    "quick_view": "Quick View",
+    "quick_add": "Quick Add",
+    "add_to_wishlist": "Add to Wishlist",
+    "remove_from_wishlist": "Remove from Wishlist",
+    "quantity": "Quantity",
+    "size_guide": "Size Guide",
+    "specifications": "Specifications",
+    "materials": "Material Information",
+    "shipping": "Shipping Information",
+    "care": "Care Instructions",
+    "reviews": "Customer Reviews",
+    "related_products": "More from this Character",
+    "recently_viewed": "Recently Viewed",
+    "sale": "Sale"
+  },
+  "collections": {
+    "filter_by": "Filter",
+    "clear_filters": "Clear All",
+    "character": "Character",
+    "category": "Product Category",
+    "sort_by": "Sort by",
+    "products_count": "{{ count }} products",
+    "empty": "No products match the selected filters."
+  },
+  "cart": {
+    "title": "Your Bag",
+    "empty": "Your bag is currently empty.",
+    "continue_shopping": "Continue Shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Proceed to Checkout",
+    "view_cart": "View Full Bag",
+    "remove": "Remove",
+    "shipping_note": "Taxes and shipping calculated at checkout."
+  },
+  "customer": {
+    "login": "Sign In",
+    "register": "Create Account",
+    "logout": "Sign Out",
+    "account": "My Account",
+    "orders": "Order History",
+    "addresses": "Saved Addresses",
+    "track_order": "Track Order"
+  }
+}

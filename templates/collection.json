@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "eyebrow": "TOONPOP Archive",
+        "bg_color": "#F7F7F7",
+        "accent_color": "#111111"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "show_character_filter": true
+      }
+    }
+  },
+  "order": ["banner", "product-grid"]
+}

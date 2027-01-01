@@ -1,0 +1,210 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "TOONPOP — Character POD",
+    "theme_version": "1.0.0",
+    "theme_author": "TOONPOP Studio",
+    "theme_documentation_url": "https://toonpop.example.com/docs",
+    "theme_support_url": "https://toonpop.example.com/support"
+  },
+  {
+    "name": "Brand & Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Identity"
+      },
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "TOONPOP"
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Brand tagline",
+        "default": "Collector Edition Character Editions"
+      },
+      {
+        "type": "header",
+        "content": "Core Palette"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Subtle surface background",
+        "default": "#F7F7F7"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Primary text",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Muted text",
+        "default": "#595959"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Border color",
+        "default": "#E5E5E5"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Primary button / accent",
+        "default": "#111111"
+      },
+      {
+        "type": "header",
+        "content": "Character Collection Accents"
+      },
+      {
+        "type": "color",
+        "id": "color_snoopy_bg",
+        "label": "Snoopy / Peanuts surface",
+        "default": "#F7F3E9"
+      },
+      {
+        "type": "color",
+        "id": "color_snoopy_accent",
+        "label": "Snoopy / Peanuts accent",
+        "default": "#D62828"
+      },
+      {
+        "type": "color",
+        "id": "color_pokemon_bg",
+        "label": "Pokémon surface",
+        "default": "#FFF9E2"
+      },
+      {
+        "type": "color",
+        "id": "color_pokemon_accent",
+        "label": "Pokémon accent",
+        "default": "#2A75BB"
+      },
+      {
+        "type": "color",
+        "id": "color_mickey_bg",
+        "label": "Mickey Mouse surface",
+        "default": "#FAF6EE"
+      },
+      {
+        "type": "color",
+        "id": "color_mickey_accent",
+        "label": "Mickey Mouse accent",
+        "default": "#D91E2A"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "text",
+        "id": "font_heading_family",
+        "label": "Heading font family",
+        "default": "'Space Grotesk', sans-serif"
+      },
+      {
+        "type": "text",
+        "id": "font_body_family",
+        "label": "Body font family",
+        "default": "'Inter', sans-serif"
+      },
+      {
+        "type": "range",
+        "id": "type_base_size",
+        "min": 14,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "label": "Base font size",
+        "default": 15
+      }
+    ]
+  },
+  {
+    "name": "Shopping & Global",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "Enable Wishlist",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_quick_view",
+        "label": "Enable Quick View",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_quick_add",
+        "label": "Enable Quick Add on Product Cards",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_predictive_search",
+        "label": "Enable Predictive Search",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_currency_selector",
+        "label": "Enable Currency / Country Selector",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold (in store currency)",
+        "default": 75
+      },
+      {
+        "type": "text",
+        "id": "order_tracking_url",
+        "label": "Order tracking page path",
+        "default": "/pages/order-tracking"
+      }
+    ]
+  },
+  {
+    "name": "Social & SEO",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Default social share image"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "X / Twitter URL"
+      }
+    ]
+  }
+]

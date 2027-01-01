@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "eyebrow": "Animation Heritage · Classic Edition",
+        "custom_title": "Mickey Mouse Collection",
+        "custom_description": "Classic red, black, and cream vintage animation aesthetics crafted into heirloom woven blankets, desk mats, and protective phone cases.",
+        "bg_color": "#FAF6EE",
+        "accent_color": "#D91E2A"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "show_character_filter": false
+      }
+    }
+  },
+  "order": ["banner", "product-grid"]
+}

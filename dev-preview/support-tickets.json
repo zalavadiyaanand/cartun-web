@@ -1,0 +1,23 @@
+[
+  {
+    "id": "SUP-1001",
+    "name": "Anand",
+    "email": "anand@example.com",
+    "orderNumber": "#IP-1007",
+    "subject": "Size Exchange Request",
+    "status": "Replied",
+    "created_at": "Dec 29, 2026",
+    "replies": [
+      {
+        "sender": "buyer",
+        "text": "Need 50x60 size exchange",
+        "time": "03:15 PM"
+      },
+      {
+        "sender": "admin",
+        "text": "Approved! Exchange dispatch tomorrow.",
+        "time": "03:15 PM"
+      }
+    ]
+  }
+]

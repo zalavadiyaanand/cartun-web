@@ -1,0 +1,13 @@
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "brand_description": "Collector edition cartoon merchandise crafted for collectors and everyday setups. Desk mats, phone cases, and woven blankets."
+      }
+    }
+  },
+  "order": ["footer"]
+}

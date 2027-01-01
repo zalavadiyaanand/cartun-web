@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "eyebrow": "Kanto Retro · Comic Edition",
+        "custom_title": "Pokémon Collection",
+        "custom_description": "Vibrant yellow and electric blue retro comic-book aesthetics engineered for everyday carry, creative desks, and collector spaces.",
+        "bg_color": "#FFF9E2",
+        "accent_color": "#2A75BB"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "show_character_filter": false
+      }
+    }
+  },
+  "order": ["banner", "product-grid"]
+}

@@ -1,0 +1,44 @@
+<section class="section-spacing section-border-top">
+  <div class="container">
+    <div class="editorial-banner">
+      <div class="editorial-banner__media">
+        {%- if section.settings.image != blank -%}
+          <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.title | escape }}" loading="lazy">
+        {%- else -%}
+          <div style="width:100%; height:100%; min-height:420px; background:var(--color-surface); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:1.1rem;">
+            Lifestyle Editorial Photography
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="editorial-banner__content">
+        <span class="section-eyebrow">{{ section.settings.eyebrow | default: 'Editorial Lookbook' }}</span>
+        <h2 class="section-title">{{ section.settings.title | default: 'Designed for Desks, Pockets & Living Spaces.' }}</h2>
+        <p style="margin:0; color:var(--color-text-muted); line-height:1.65;">
+          {{ section.settings.text | default: 'Every piece is printed to order using archival-grade inks, heavyweight woven cotton, and impact-tested polycarbonate—bringing classic animation and comic heritage into modern spaces.' }}
+        </p>
+        <div style="margin-top:8px;">
+          <a href="{{ section.settings.link | default: '/collections/all' }}" class="btn btn-primary">
+            {{ section.settings.cta_label | default: 'Explore All Editions' }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lifestyle Editorial Banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Editorial Lookbook" },
+    { "type": "text", "id": "title", "label": "Headline", "default": "Designed for Desks, Pockets & Living Spaces." },
+    { "type": "textarea", "id": "text", "label": "Body copy", "default": "Every piece is printed to order using archival-grade inks, heavyweight woven cotton, and impact-tested polycarbonate—bringing classic animation heritage into modern spaces." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Explore All Editions" },
+    { "type": "url", "id": "link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Editorial image" }
+  ],
+  "presets": [
+    { "name": "Lifestyle Editorial Banner" }
+  ]
+}
+{% endschema %}

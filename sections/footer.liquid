@@ -1,0 +1,95 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="site-header__brand" style="margin-bottom:14px;">
+          <span class="site-header__brand-mark">TP</span>
+          <span>{{ settings.brand_name | default: shop.name }}</span>
+        </div>
+        <p style="font-size:0.875rem; color:var(--color-text-muted); max-width:34ch; margin:0 0 18px;">
+          {{ section.settings.brand_description }}
+        </p>
+        <p style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--color-text-muted); margin:0;">
+          {{ settings.brand_tagline | default: 'Collector Edition Character Editions' }}
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-col__title">Characters</h3>
+        <ul class="footer-links">
+          <li><a href="/collections/snoopy">Snoopy / Peanuts</a></li>
+          <li><a href="/collections/pokemon">Pokémon</a></li>
+          <li><a href="/collections/mickey-mouse">Mickey Mouse</a></li>
+          <li><a href="/collections/new-arrivals">New Arrivals</a></li>
+          <li><a href="/collections/best-sellers">Best Sellers</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col__title">Products</h3>
+        <ul class="footer-links">
+          <li><a href="/collections/desk-mats">Desk Mats</a></li>
+          <li><a href="/collections/phone-cases">Phone Cases</a></li>
+          <li><a href="/collections/blankets">Blankets</a></li>
+          <li><a href="/pages/wishlist">Wishlist</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col__title">Client Care</h3>
+        <ul class="footer-links">
+          <li><a href="{{ routes.account_url | default: '/account' }}">My Account</a></li>
+          <li><a href="{{ settings.order_tracking_url | default: '/pages/order-tracking' }}">Track Your Order</a></li>
+          <li><a href="/pages/support">Customer Support</a></li>
+          <li><a href="mailto:wotzapservices@gmail.com">wotzapservices@gmail.com</a></li>
+          <li><a href="/policies/shipping-policy">Shipping &amp; Production</a></li>
+          <li><a href="/policies/cancellation-policy">Cancellation Policy</a></li>
+          <li><a href="/policies/refund-policy">Returns &amp; Exchanges</a></li>
+          <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        &copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name }}. All rights reserved. Collector edition character merchandise.
+      </div>
+
+      {%- if settings.enable_currency_selector -%}
+        {% form 'localization', id: 'FooterLocalizationForm', class: 'localization-form' %}
+          <label for="CountrySelector" class="visually-hidden">Country/Region</label>
+          <select id="CountrySelector" name="country_code" class="localization-select" onchange="this.form.submit()">
+            {%- if localization.available_countries.size > 0 -%}
+              {%- for country in localization.available_countries -%}
+                <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                  {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                </option>
+              {%- endfor -%}
+            {%- else -%}
+              <option value="US" selected>United States (USD $)</option>
+              <option value="GB">United Kingdom (GBP £)</option>
+              <option value="EU">European Union (EUR €)</option>
+              <option value="JP">Japan (JPY ¥)</option>
+              <option value="CA">Canada (CAD CA$)</option>
+              <option value="AU">Australia (AUD A$)</option>
+            {%- endif -%}
+          </select>
+        {% endform %}
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand description",
+      "default": "Collector edition cartoon merchandise crafted for collectors and everyday setups."
+    }
+  ]
+}
+{% endschema %}

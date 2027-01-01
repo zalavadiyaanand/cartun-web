@@ -1,0 +1,68 @@
+<section class="section-spacing">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Shopping Bag</span>
+        <h1 class="section-title">{{ 'cart.title' | t }}</h1>
+      </div>
+      <a href="/collections/all" class="section-link">{{ 'cart.continue_shopping' | t }}</a>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <div class="cart-layout">
+          <div style="border-top:1px solid var(--color-border);">
+            {%- for item in cart.items -%}
+              <div class="cart-item" style="padding:20px 0; margin:0; grid-template-columns:100px 1fr auto; align-items:center;">
+                <img class="cart-item__img" style="width:100px; height:100px;" src="{{ item.image | image_url: width: 300 }}" alt="{{ item.title | escape }}">
+                <div>
+                  <a href="{{ item.url }}" class="font-heading" style="font-size:1rem; font-weight:600; display:block;">{{ item.product_title | default: item.product.title }}</a>
+                  {%- assign v_title = item.variant_title | default: item.variant.title -%}
+                  {%- if v_title != blank and v_title != 'Default Title' -%}
+                    <div style="font-size:0.8125rem; color:var(--color-text-muted); margin-top:4px;">{{ v_title }}</div>
+                  {%- endif -%}
+                  {%- if item.personalization.size > 0 -%}
+                    <div style="margin-top:6px; padding:6px 10px; background:var(--color-surface); border-left:2px solid #111111; font-size:0.8rem;">
+                      {%- for p in item.personalization -%}
+                        <div><strong>{{ p.label }}:</strong> {% if p.value contains '/real-images/' %}<a href="{{ p.value }}" target="_blank" style="text-decoration:underline;">View Uploaded File</a>{% else %}{{ p.value }}{% endif %}</div>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                  <div style="display:flex; align-items:center; gap:12px; margin-top:10px;">
+                    <a href="/cart/change?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" class="btn btn-secondary btn-sm" style="padding:4px 10px;">−</a>
+                    <span style="font-size:0.875rem; font-weight:600;">{{ item.quantity }}</span>
+                    <a href="/cart/change?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" class="btn btn-secondary btn-sm" style="padding:4px 10px;">+</a>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:600; margin-bottom:8px;">{{ item.final_line_price | money }}</div>
+                  <a href="/cart/change?line={{ forloop.index }}&quantity=0" style="font-size:0.75rem; color:var(--color-text-muted); text-decoration:underline;">{{ 'cart.remove' | t }}</a>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <div style="border:1px solid #111111; padding:28px; background:var(--color-surface);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+              <span class="font-heading" style="font-weight:600; text-transform:uppercase;">{{ 'cart.subtotal' | t }}</span>
+              <span class="font-heading" style="font-size:1.2rem; font-weight:700;">{{ cart.total_price | money }}</span>
+            </div>
+            <p style="font-size:0.8125rem; color:var(--color-text-muted); margin:0 0 20px;">{{ 'cart.shipping_note' | t }}</p>
+            <button type="submit" name="checkout" class="btn btn-primary btn-full">{{ 'cart.checkout' | t }}</button>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div style="padding:60px 0; text-align:center; border:1px solid var(--color-border);">
+        <p style="color:var(--color-text-muted); margin-bottom:20px;">{{ 'cart.empty' | t }}</p>
+        <a href="/collections/all" class="btn btn-primary">Explore Collections</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Cart"
+}
+{% endschema %}

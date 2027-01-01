@@ -1,0 +1,8 @@
+node_modules/
+dev-preview/node_modules/
+.env
+.env.*
+.vercel/
+dev-preview/.vercel/
+.DS_Store
+Thumbs.db

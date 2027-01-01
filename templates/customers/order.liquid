@@ -1,0 +1,69 @@
+<section class="section-spacing">
+  <div class="container" style="max-width:860px;">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Order Details</span>
+        <h1 class="section-title">{{ order.name }}</h1>
+        <p style="margin:6px 0 0; color:var(--color-text-muted); font-size:0.875rem;">
+          Placed on {{ order.created_at | date: '%b %d, %Y' }} · Status: <strong>{{ order.fulfillment_status_label }}</strong>
+        </p>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        {%- if order.can_cancel -%}
+          <button type="button" id="CancelOrderBtn" data-cancel-order="{{ order.id }}" class="btn btn-secondary btn-sm" style="border-color:#D62828; color:#D62828;">
+            Cancel Order ({{ order.cancel_minutes_left }}m left)
+          </button>
+        {%- endif -%}
+        <a href="{{ routes.account_url | default: '/account' }}" class="section-link">Back to Account</a>
+      </div>
+    </div>
+    {%- if order.can_cancel -%}
+      <script>
+        document.getElementById('CancelOrderBtn')?.addEventListener('click', async function(){
+          const id = this.getAttribute('data-cancel-order');
+          const res = await fetch('/api/orders/' + id + '/cancel', { method: 'POST' });
+          if (res.ok) window.location.reload();
+          else alert('The 2-hour cancellation window has expired.');
+        });
+      </script>
+    {%- endif -%}
+
+    <div style="border-top:1px solid #111111; margin-bottom:28px;">
+      {%- for line_item in order.line_items -%}
+        <div style="display:grid; grid-template-columns:80px 1fr auto; gap:16px; align-items:center; padding:16px 0; border-bottom:1px solid var(--color-border);">
+          <img src="{{ line_item.image | image_url: width: 200 }}" alt="{{ line_item.title | escape }}" style="width:80px; height:80px; object-fit:contain; background:var(--color-surface); border:1px solid var(--color-border);">
+          <div>
+            <div class="font-heading" style="font-weight:600;">{{ line_item.title }}</div>
+            {%- if line_item.variant_title != blank -%}
+              <div style="font-size:0.8125rem; color:var(--color-text-muted);">{{ line_item.variant_title }}</div>
+            {%- endif -%}
+            {%- if line_item.personalization.size > 0 -%}
+              <div style="margin-top:6px; padding:6px 10px; background:var(--color-surface); border-left:2px solid #111111; font-size:0.8rem;">
+                {%- for p in line_item.personalization -%}
+                  <div><strong>{{ p.label }}:</strong> {% if p.value contains '/real-images/' %}<a href="{{ p.value }}" target="_blank" style="text-decoration:underline;">View Uploaded File</a>{% else %}{{ p.value }}{% endif %}</div>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+            <div style="font-size:0.8125rem; margin-top:4px;">Qty: {{ line_item.quantity }}</div>
+          </div>
+          <div style="font-weight:600;">{{ line_item.final_line_price | money }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="two-col-responsive">
+      <div style="border:1px solid var(--color-border); padding:20px;">
+        <h2 class="font-heading" style="font-size:1rem; margin-bottom:10px;">Shipping Address</h2>
+        <div style="font-size:0.875rem; color:var(--color-text-muted); line-height:1.6;">
+          {{ order.shipping_address | format_address }}
+        </div>
+      </div>
+      <div style="border:1px solid #111111; padding:20px; background:var(--color-surface);">
+        <h2 class="font-heading" style="font-size:1rem; margin-bottom:10px;">Payment Summary</h2>
+        <div style="display:flex; justify-content:space-between; font-size:0.875rem; margin-bottom:6px;"><span>Subtotal</span><span>{{ order.subtotal_price | money }}</span></div>
+        <div style="display:flex; justify-content:space-between; font-size:0.875rem; margin-bottom:10px;"><span>Shipping</span><span>{{ order.shipping_price | money }}</span></div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; padding-top:10px; border-top:1px solid var(--color-border);"><span>Total</span><span>{{ order.total_price | money }}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
