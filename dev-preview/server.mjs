@@ -871,7 +871,7 @@ export async function handler(req, res) {
         return res.end(JSON.stringify({ error: 'Payment not verified. Please complete payment to confirm your order.' }));
       }
 
-      const shippingCents = payload.shippingMethod === 'express' ? 1500 : (reqCart.total_price >= 7500 ? 0 : 800);
+      const shippingCents = payload.shippingMethod === 'express' ? 1500 : 599;
       const orderNum = `IP-${1001 + orders.length}`;
       const paymentToken = `PT-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
       const isConfirmed = isCod || hasVerifiedPayId;
@@ -2186,7 +2186,7 @@ export async function handler(req, res) {
             <div style="font-weight:600;">$${(i.final_line_price / 100).toFixed(2)}</div>
           </div>`).join('')
         : '<p style="color:var(--color-text-muted);">Your bag is empty. <a href="/collections/all" style="text-decoration:underline;">Add products first</a>.</p>';
-      const defaultShip = cart.total_price >= 7500 ? 0 : 800;
+      const defaultShip = 599;
       mainHtml = `
         <section class="section-spacing">
           <div class="container">
@@ -2212,7 +2212,7 @@ export async function handler(req, res) {
                 </div>
                 <h2 class="font-heading" style="font-size:1.1rem; margin-top:8px;">2. Shipping Method</h2>
                 <select name="shippingMethod" id="CheckoutShippingSelect" style="height:44px; padding:0 14px; border:1px solid #111111; background:#FFFFFF;">
-                  <option value="standard">Standard Tracked Worldwide (${cart.total_price >= 7500 ? 'FREE' : '$8.00'})</option>
+                  <option value="standard">Standard Tracked Worldwide ($5.99)</option>
                   <option value="express">Express Courier ($15.00)</option>
                 </select>
                 <h2 class="font-heading" style="font-size:1.1rem; margin-top:8px;">3. Payment Method</h2>
@@ -2253,7 +2253,7 @@ export async function handler(req, res) {
             let currentTotalCents = sub + ${defaultShip};
             if(sel){
               sel.addEventListener('change', () => {
-                const s = sel.value === 'express' ? 1500 : (sub >= 7500 ? 0 : 800);
+                const s = sel.value === 'express' ? 1500 : 599;
                 currentTotalCents = sub + s;
                 shipEl.textContent = '$' + (s/100).toFixed(2);
                 totEl.textContent = '$' + (currentTotalCents/100).toFixed(2);
